@@ -1,0 +1,5 @@
+<div class="timeline-lane">
+  @for (item of lane().items; track trackByItemId($index, item)) {
+  <timeline-item [item]="item" [position]="getItemPosition()(item)" />
+  }
+</div>

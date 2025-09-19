@@ -1,0 +1,16 @@
+.timeline-controls {
+  @apply flex items-center justify-between gap-6;
+
+  .zoom-controls,
+  .view-controls {
+    @apply flex items-center gap-2;
+  }
+
+  .timeline-info {
+    @apply flex items-center gap-4 flex-1 justify-center;
+  }
+
+  .info-item {
+    @apply text-xs;
+  }
+}

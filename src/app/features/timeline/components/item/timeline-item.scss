@@ -1,0 +1,15 @@
+.timeline-item {
+  @apply absolute bg-blue-600/70 cursor-pointer select-none transition-all overflow-hidden rounded-xl border-solid hover:shadow-lg hover:bg-blue-600/80;
+
+  .item-content {
+    @apply h-full flex flex-col justify-center text-[white] relative px-2 py-1;
+  }
+
+  .item-name {
+    @apply font-medium text-sm whitespace-nowrap overflow-hidden text-ellipsis;
+  }
+
+  .item-dates {
+    @apply text-xs opacity-80 leading-none;
+  }
+}

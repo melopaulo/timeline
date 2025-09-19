@@ -1,0 +1,66 @@
+<header class="flex-0 flex-shrink-0 grid grid-cols-3 px-4 sm:px-6 py-1 h-16">
+  <div class="flex items-center gap-x-2">
+    <h1 class="text-2xl font-medium">Airtable timeline</h1>
+  </div>
+  <div class="flex items-center justify-end col-span-2">
+    <timeline-controls
+      [totalItems]="timelineService.items().length"
+      [totalLanes]="timelineService.lanes().length"
+      [startDate]="timelineService.dateRange().min"
+      [endDate]="timelineService.dateRange().max"
+    />
+  </div>
+</header>
+
+<div
+  class="flex-1 rounded-2xl bg-zinc-50 shadow-xl overflow-hidden p-4 sm:p-6 m-4 sm:m-6 !mt-0"
+>
+  <div class="timeline-container">
+    <div #timelineViewport class="timeline-viewport">
+      <div class="grid-labels" [style.width.px]="timelineService.totalWidth()">
+        @for (gridLine of gridLines(); track trackByIndex($index)) {
+        <div class="absolute" [style.left.px]="gridLine.position">
+          <span class="grid-label">{{ gridLine.label }}</span>
+        </div>
+        }
+      </div>
+
+      <div
+        class="timeline-grid"
+        [style.width.px]="timelineService.totalWidth()"
+      >
+        @for (gridLine of gridLines(); track trackByIndex($index)) {
+        <div
+          class="grid-line vertical"
+          [style.left.px]="gridLine.position"
+        ></div>
+        }
+      </div>
+
+      <div
+        class="timeline-lanes"
+        [style.width.px]="timelineService.totalWidth()"
+      >
+        @for (lane of timelineService.lanes(); track trackByLaneId($index,
+        lane)) {
+        <timeline-lane
+          [lane]="lane"
+          [getItemPosition]="getItemPosition.bind(this)"
+        />
+        }
+      </div>
+
+      @if (isLoading()) {
+      <div class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <span>Carregando timeline...</span>
+      </div>
+      } @if (timelineService.items().length === 0 && !isLoading()) {
+      <div class="empty-state">
+        <h3>Nenhum item na timeline</h3>
+        <p>Adicione itens para visualizar a timeline</p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div
+  #itemElement
+  class="timeline-item"
+  [style.left.px]="position().x"
+  [style.width.px]="position().width"
+>
+  <div class="item-content">
+    <div class="item-name" [title]="item().name">
+      {{ item().name }}
+    </div>
+
+    <div class="item-dates">
+      {{ formatDate(item().start) }} - {{ formatDate(item().end) }}
+    </div>
+  </div>
+</div>
